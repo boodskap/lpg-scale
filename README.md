@@ -119,7 +119,7 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 | Load cell 3 red | HX711 E−, through 100 Ω |
 | Cable shield | The E− wire, on the cable's side of its resistor. Leave it open at the scale. |
 | HX711 VCC, GND, DT, SCK | XIAO 3V3, GND, D6, D7 |
-| Push button | XIAO D0 and GND |
+| Push button | XIAO D0 and GND. Cut the D0 pin first, see below |
 | Cell + and − | TP4056 B+ and B− |
 | TP4056 OUT+ and OUT− | Contacts in the pack's cover |
 | Contacts in the case | XIAO BAT+ and BAT− pads |
@@ -129,6 +129,8 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 - **Do not leave out the four resistors**, and keep them in the wall unit.
 - On some HX711 boards E− is not joined to GND. Check with a meter, and join them if needed.
 - Before you glue the magnetic contacts, check that plus meets plus and that the halves attract each other.
+- **Cut the XIAO's D0 pin before you join the two boards.** D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it does not enter the radio board, and solder the button's wire to D0 on the XIAO itself. By the maker's drawings, the radio board has its own button and a 10 kΩ resistor on D0, and holding that small button would also set the zero or forget the calibration.
+- **Then check it with a meter,** with no battery and no USB: it must not show about 10 kΩ between D0 and 3V3.
 - The BAT pads are under the XIAO. Solder them before the radio board covers them.
 
 ## Loading the firmware
@@ -144,7 +146,7 @@ The program loads from the Arduino IDE over USB-C, with the lid off and away fro
 
 ![Cut through one pad: stop, pad, load cell and foot](docs/images/pad_cut.png)
 
-1. Test the electronics on the table first.
+1. Cut the XIAO's D0 pin and check it, as described under [Wiring](#wiring). Then test the electronics on the table.
 2. Set a load cell into each pad with its bump facing down, and a dab of neutral-cure silicone at the corners. The middle must stay free to bend.
 3. Stick a foot to each bump with a drop of silicone. The foot must not touch the pad's walls.
 4. Lead the three wires through the window in the pad's wall and the channel under the arm to the hub and fix them with silicone. Join them in the hub, cover every joint with heat-shrink, and tie the cable down through the two slots.
