@@ -9,9 +9,6 @@ Shows how many days of cooking gas are left, so that you can book the next cylin
 > [!WARNING]
 > **This is not a gas leak alarm.** It only weighs. If you smell gas, do not touch any switch, this unit or its battery included. Close the cylinder's valve if you can, open the windows, go outside and call your gas company. In India the LPG emergency number is 1906.
 
-> [!CAUTION]
-> **Do not print the pads yet** (`pad_and_arm`, `foot` and `stop`). We are checking their strength by simulation, and their shape may change. This note goes away when that is settled.
-
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its calculations are tested on a computer, but nothing has been printed, wired or run on real boards yet, and nothing here is certified for use near gas. Have someone qualified check the design, the wiring and the place where you put it before you use it.
 
@@ -53,7 +50,7 @@ The two distances follow [Jersey's LPG guidance](https://www.gov.je/SiteCollecti
 
 ## Parts and cost
 
-About **₹2,650** for the electronics and the battery, plus about ₹400 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates, and some items were out of stock, so check before you order.
+About **₹2,650** for the electronics and the battery, plus about ₹800 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates, and some items were out of stock, so check before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -66,8 +63,8 @@ About **₹2,650** for the electronics and the battery, plus about ₹400 for th
 | Push button PBS-110, normally open, 7 mm thread ([FlyRobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green)) | 1 | 29 |
 | 4-core shielded signal cable, up to 5.5 mm thick, 3 m | 1 | 120 (est.) |
 | Resistors, 1/4 W: 100 Ω (2) and 1 kΩ (2) | 4 | 10 (est.) |
-| PETG filament, about 300 g | | 290 (est.) |
-| Screws: M3 × 16 mm countersunk with nuts (4), M2.5 × 10 mm pan head (8), M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 60 (est.) |
+| PETG filament, about 740 g | | 720 (est.) |
+| Screws: M3 × 25 mm countersunk with nuts (4), M2.5 × 10 mm pan head (8), M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 60 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
 
 You also need a soldering iron, a multimeter and two wall screws.
@@ -84,7 +81,7 @@ If something differs, change `ring_d`, `cell` or `cell_h` in [`arm.part.txt`](ha
 | `hub`, `hub_lid` | 1 each |
 | `case`, `lid`, `pack_shell`, `pack_cover` | 1 each |
 
-PETG, 0.4 mm nozzle, 0.2 mm layers, no supports. Use 5 walls and 40% infill for the pads and arms, and 4 walls for the rest, with the feet and stops solid. Do not use PLA: it slowly gives way under a constant load. The STL files already lie the right way up, and the two 3MF files hold all parts on plates for a 256 mm bed.
+PETG, 0.4 mm nozzle, 0.2 mm layers, no supports. Print the pads and arms, the hub and its lid, the feet and the stops **solid (100% infill)**, with 5 walls for the pads and arms and 4 for the rest. The parts of the wall unit need 4 walls and 30% infill, or 60% for `pack_cover`. The strength below only counts for solid prints. Do not use PLA: it slowly gives way under a constant load. The STL files already lie the right way up, and the three 3MF files hold all parts on plates for a 256 mm bed.
 
 ![The scale from below, without its feet](docs/images/scale_from_below.png)
 
@@ -134,7 +131,7 @@ The program loads from the Arduino IDE over USB-C, with the lid off and away fro
 1. Test the electronics on the table first.
 2. Set a load cell into each pad with its bump facing down, and a dab of neutral-cure silicone at the corners. The middle must stay free to bend.
 3. Stick a foot to each bump with a drop of silicone. The foot must not touch the pad's walls.
-4. Lead the three wires through the channel to the hub and fix them with silicone. Join them in the hub, cover every joint with heat-shrink, and tie the cable down through the two slots.
+4. Lead the three wires through the window in the pad's wall and the channel under the arm to the hub and fix them with silicone. Join them in the hub, cover every joint with heat-shrink, and tie the cable down through the two slots.
 5. Clamp the arms between hub and lid with the M3 screws. Screw the stops on with the M2.5 × 10 screws.
 
 ![The wall unit with its lid off](docs/images/wall_unit_open.png)
@@ -192,9 +189,10 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 
 ## Limits and cautions
 
-- **Weight limit.** Made for a 14.2 kg cylinder, about 30 kg when full. The load cells are rated for 50 kg each, but the printed parts have only been checked by hand calculation. Do not stand on it, and lower the cylinder gently onto the pads, never onto an arm. The heavier 19 kg cylinder has not been checked.
+- **Strength.** Checked by simulation, not by a real test. We assumed solid PETG, a full cylinder of 32 kg and a ring that stands up to 5 mm off the middle of the load cells. Standing on only two pads for months, the pads and arms hold with a factor of about 6. Set down hard on a single pad, at twice its weight, the weakest part is the hub with a factor of about 2.7, and a poor print could break there. The screws, a sideways knock against the stops, and heat were not simulated. Look for cracks and whitened plastic each time you change the cylinder.
+- **Weight limit.** Made for a 14.2 kg cylinder, about 30 kg when full. The load cells are rated for 50 kg each. Do not stand on it, and lower the cylinder gently onto the pads, never onto an arm. The heavier 19 kg cylinder has not been checked.
 - **Tips more easily.** On the four pads a full cylinder tips at about 20 degrees, compared with about 27 on the floor, by our calculation. Put it on a flat floor, against a wall and out of reach of small children. If the place is not firm, do not use the scale there.
-- **Check the gas hose.** The cylinder stands 22 mm higher. The hose must not be stretched or bent sharply, and its fittings should be checked for leaks with soap water after you move the cylinder.
+- **Check the gas hose.** The cylinder stands 27 mm higher. The hose must not be stretched or bent sharply, and its fittings should be checked for leaks with soap water after you move the cylinder.
 - **Look at the plastic** each time you change the cylinder. Replace any part with a crack or a bend, and keep the scale away from heat.
 - **Accuracy.** Expect about 0.2 to 0.3 kg, or roughly one day. These load cells drift with temperature and under a constant load. Each new cylinder sets the empty weight afresh, which takes out most of that.
 - **Floor cleaning.** The load cells are open below, 2.5 mm above the floor. Do not let water stand there.

@@ -3,12 +3,12 @@ part "Hub lid" {
   use arm = part("arm.part")
   material "PETG"
   color "#ece9e1"
-  made by print(walls: 4, infill: 60)
-  or made by print(walls: 4, infill: 60), material "ASA" (density: 1070 kg/m3)
-  sketch plan on xy { disc = circle(r: 42 mm) }
-  body = extrude(plan, 2.5 mm)
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA" (density: 1070 kg/m3)
+  sketch plan on xy { disc = circle(r: arm.hub_r) }
+  body = extrude(plan, 4 mm)
   soft_edge = chamfer(edges(body.top, body.sides), 1 mm)
-  screw_first = hole(body.top, at: [33 mm, -5 mm], d: 3.4 mm, countersink_d: 6.2 mm)
+  screw_first = hole(body.top, at: [arm.screw_x, -5 mm], d: 3.4 mm, countersink_d: 6.2 mm)
   screws = spin(screw_first, count: 4, about: z)
   frame seat = place(body.bottom, at: [0, 0])
   frame print_bed = place(body.bottom, at: [0, 0])
