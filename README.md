@@ -1,6 +1,6 @@
 # LPG Scale
 
-Shows how many days of cooking gas are left, so that you can book the next cylinder in time. Four small pads under the cylinder weigh it, and a unit on the wall sends the result by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway.
+Shows how many days of cooking gas are left, so that you can book the next cylinder in time. Four small pads under the cylinder weigh it, and a unit on the wall sends the result by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway. The receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
 ![A 14.2 kg cylinder on the scale, with the wall unit beside it](docs/images/in_use.png)
 
