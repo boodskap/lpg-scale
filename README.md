@@ -34,7 +34,7 @@ flowchart LR
 
 ## Contents
 
-[Where to put it](#where-to-put-it) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[Where to put it](#where-to-put-it) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
 
 ## Where to put it
 
@@ -66,7 +66,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,650** for the electronics and the battery, plus about ₹1,150 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates, and some items were out of stock, so check before you order.
+About **₹2,650** for the electronics and the battery, plus about ₹1,170 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates, and some items were out of stock, so check before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -81,9 +81,10 @@ About **₹2,650** for the electronics and the battery, plus about ₹1,150 for 
 | Resistors, 1/4 W: 100 Ω (2) and 1 kΩ (2) | 4 | 10 (est.) |
 | PETG filament, about 1.1 kg | | 1,080 (est.) |
 | Screws: M3 × 35 mm countersunk with nuts (4), M2.5 × 10 mm pan head (8), M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 60 (est.) |
+| Wall screws with plugs: 4 mm pan head (2) and 3.5 mm countersunk (2) | 4 | 20 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
 
-You also need a soldering iron, a multimeter and two wall screws.
+You also need a soldering iron and a multimeter. The [circuit board](#circuit-board) is another way to build the wall unit and has its own parts list.
 
 ## Printing
 
@@ -133,6 +134,45 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 - **Then check it with a meter,** with no battery and no USB: it must not show about 10 kΩ between D0 and 3V3.
 - The BAT pads are under the XIAO. Solder them before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above inside the wall unit: the resistors, the HX711 board and most of the loose wires. The radio boards are the same bought ones, and the program does not change. The wiring under the cylinder and in the battery pack stays as it is. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it, and above all the four resistors R4 to R7, which limit what can reach the gas cylinder.
+
+**What is different from the wired version**
+
+- The HX711 is a single chip on the board, with the parts around it from its datasheet. It feeds the load cells with a steady 2.9 V, and switches them off between readings as before.
+- The resistors to the load cells have the same values, so the limit of about 21 mA and 22 mW stays.
+- A transistor protects the XIAO if the battery is connected the wrong way round. Check with a meter all the same.
+- The radio board's own button and resistor on D0 are not connected, so there is no pin to cut.
+
+**Files,** in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the [Gerber files](hardware/pcb/fabrication/lpg_scale_gerbers.zip) for the board maker, the [parts list](hardware/pcb/fabrication/lpg_scale_parts_list.csv), the placement file, the [schematic](hardware/pcb/fabrication/lpg_scale_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/lpg_scale_assembly_drawing.pdf). Order 2 layers, 1.6 mm, with a lead-free finish. The shop part numbers are left empty, because we could not check them.
+
+| Plug | For |
+|---|---|
+| BATTERY, JST PH with 2 pins | The two wires from the contacts in the case. + and − are marked |
+| LOAD CELLS, JST XH with 4 pins | The cable from the scale: E+ to red 1, A+ to red 2, A− to red 4, E− to red 3. The cable's shield goes to E− too |
+| BUTTON, JST XH with 2 pins | The push button, either way round |
+
+**Putting it together**
+
+1. Solder the small parts, or have the board maker do it. Then solder the three sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with the wires through the two inner holes, and check that they touch nothing else. Solder the 14 pins, then the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery goes anywhere near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Then check the battery's polarity with a meter and plug it in, without USB.
+6. Put the case's two lower wall screws in first. Then the board goes onto the three posts in the case with **M2 × 5 mm screws**. A longer screw can come through the case's floor. Cut the pins under the board to 2 mm or less. Do all soldering before the battery is in the case.
+
+The board fits the current case in a computer check. We could not confirm the height of the LoRa board's sockets (8.5 mm assumed), the thickness of the two radio boards (1.2 mm assumed) or the pin order of the SS8550 you buy (1 base, 2 emitter, 3 collector expected). Measure a kit before you order boards.
+
+**To make this a product,** the next step is one board with its own certified radio module, and an expert's assessment of the circuit for use near gas.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C, with the lid off and away from the cylinder. **Fit the antenna before you power the radio.**
@@ -146,6 +186,8 @@ The program loads from the Arduino IDE over USB-C, with the lid off and away fro
 
 ![Cut through one pad: stop, pad, load cell and foot](docs/images/pad_cut.png)
 
+These steps are for the hand-wired unit. With the [circuit board](#circuit-board), steps 1 and 7 are different, as described there.
+
 1. Cut the XIAO's D0 pin and check it, as described under [Wiring](#wiring). Then test the electronics on the table.
 2. Set a load cell into each pad with its bump facing down, and a dab of neutral-cure silicone at the corners. The middle must stay free to bend.
 3. Stick a foot to each bump with a drop of silicone. The foot must not touch the pad's walls.
@@ -154,9 +196,10 @@ The program loads from the Arduino IDE over USB-C, with the lid off and away fro
 
 ![The wall unit with its lid off](docs/images/wall_unit_open.png)
 
-6. Put the HX711 board, the resistors, the radio and the button into the case, and the antenna along the inside of the outer wall. Lead the cable in from below and tie it inside, so that a pull does not reach the solder joints.
-7. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws. Hold the cell with one strip of thin foam tape, because cells swell a little with age. If the pack bulges or its cover no longer sits flat, stop using it.
-8. Screw the case to the wall through the two holes behind the pack, with the cable leaving downward. Run the cable along the wall, where nobody trips on it. Put the lid on, then snap in the pack.
+6. Screw the case to the wall with **all four screws**, and with the round cable hole facing down: two 4 mm pan head screws behind the pack, and two 3.5 mm countersunk ones at the ends of the lower bay. The lower two must go in now, because the electronics cover them. With the upper two alone, a pull at the lid can crack the case.
+7. Fit the button. Lead the cable in from below and tie it inside, so that a pull does not reach the solder joints. Fix the radio to the floor of the bay with foam tape. The HX711 board lies on the small post in the middle of the bay: put foam tape of the same height, 2.5 mm, under its other end. Lay the antenna along the inside of the outer wall. Run the cable along the wall, where nobody trips on it.
+8. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws. Hold the cell with one strip of thin foam tape, because cells swell a little with age. If the pack bulges or its cover no longer sits flat, stop using it.
+9. Put the lid on, then snap in the pack.
 
 **To take the pack out,** press the button at its end toward the pack and lift that end.
 
@@ -208,6 +251,7 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 ## Limits and cautions
 
 - **Strength.** Checked by simulation, not by a real test. We assumed solid PETG, a full cylinder of 32 kg, a ring that stands up to 5 mm off the middle of the load cells, and **50 °C all the time**. An Indian kitchen can pass 40 °C in summer, and the stove adds to that, so 50 °C leaves some room. Under a full cylinder that stands on only two pads for 10 years, every part keeps a factor of at least 2.1. Set down hard on a single pad, at twice its weight, the factor is at least 4.3. Time and heat together weaken plastic most, so these are estimates, and a poorly bonded print can be much weaker. The screws and a sideways knock against the stops were not simulated, and the feet were only calculated by hand.
+- **The wall unit's case** was simulated too, at 40 °C: a pull of 20 N on the lid leaves a factor of 8 with all four wall screws, and a pull of 20 N on the battery pack leaves 2.9 at the latch. A poor print can break at that second pull. Print one pack first and try its latch.
 - **Keep it cool and look at it.** Do not use the scale where it gets hotter than 50 °C, such as right beside an oven or a tandoor. Each time you change the cylinder, look for cracks, whitened plastic and bent arms, and stop using the scale if you find any.
 - **Weight limit.** Made for a 14.2 kg cylinder, about 30 kg when full. The load cells are rated for 50 kg each. Do not stand on it, and lower the cylinder gently onto the pads, never onto an arm. The heavier 19 kg cylinder has not been checked.
 - **Tips more easily.** On the four pads a full cylinder tips at about 20 degrees, compared with about 27 on the floor, by our calculation. Put it on a flat floor, against a wall and out of reach of small children. If the place is not firm, do not use the scale there.
@@ -225,7 +269,7 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 |---|---|
 | [`firmware/lpg_scale`](firmware/lpg_scale) | The program. `lpg_scale.ino` and `gas_math.h` are about the scale. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF, STEP and source files |
+| [`hardware`](hardware) | STL, 3MF, STEP and source files, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

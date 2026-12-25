@@ -35,7 +35,7 @@ assembly "LPG cylinder scale" {
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
-  joint radio_in = fixed(case.home, radio.foot, offset_a: place(origin: [20 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1]))
-  joint converter_in = fixed(case.home, converter.foot, offset_a: place(origin: [-15 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1]))
+  joint radio_in = fixed(case.home, radio.foot, offset_a: place(origin: [20 mm, 58 mm, 2.2 mm], z: [0, 0, 1]))
+  joint converter_in = fixed(case.home, converter.foot, offset_a: place(origin: [-15 mm, 58 mm, 4.7 mm], z: [0, 0, 1]))
   joint button_in = fixed(case.button_seat, button.seat)
 }

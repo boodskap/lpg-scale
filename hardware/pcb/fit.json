@@ -1,0 +1,6 @@
+{
+ "case": "wall_unit.step",
+ "z": 4.5,
+ "ignore": ["Controller and LoRa radio", "HX711 board"],
+ "add": [{"name": "Cable to the load cells", "box": [5.5, 14, 5.5], "at": [-12, 66.2, 10.25]}]
+}
