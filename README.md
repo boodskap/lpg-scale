@@ -9,6 +9,9 @@ Shows how many days of cooking gas are left, so that you can book the next cylin
 > [!WARNING]
 > **This is not a gas leak alarm.** It only weighs. If you smell gas, do not touch any switch, this unit or its battery included. Close the cylinder's valve if you can, open the windows, go outside and call your gas company. In India the LPG emergency number is 1906.
 
+> [!CAUTION]
+> **Do not print the scale's parts yet** (`pad_and_arm`, `hub`, `hub_lid`). In a simulation of a hot kitchen at 50 °C they were too weak for a full cylinder that stands for years. Stronger parts are on their way, and this note goes away when they are here.
+
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its calculations are tested on a computer, but nothing has been printed, wired or run on real boards yet, and nothing here is certified for use near gas. Have someone qualified check the design, the wiring and the place where you put it before you use it.
 
