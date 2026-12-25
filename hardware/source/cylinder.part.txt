@@ -1,0 +1,20 @@
+partdown 3
+part "LPG cylinder, 14.2 kg" {
+  use arm = part("arm.part")
+  bought
+  mass 29.7 kg
+  color "#b8352c"
+  // rough: outline only, to show the scale in use
+  let r = arm.ring_d / 2 + 7 mm
+  sketch ring_plan on xy(arm.top_z) { ring = circle(d: arm.ring_d) - circle(d: arm.ring_d - 6 mm) }
+  foot_ring = extrude(ring_plan, 112 mm)
+  sketch shell_plan on xz { half = path([0, arm.top_z + 32 mm], arc([r, arm.top_z + 115 mm], through: [105 mm, arm.top_z + 60 mm]), line([r, arm.top_z + 390 mm]), arc([0, arm.top_z + 475 mm], through: [105 mm, arm.top_z + 447 mm])) }
+  body = revolve(shell_plan, axis: y)
+  sketch guard_plan on xy(arm.top_z + 420 mm) { guard = circle(d: 220 mm) - circle(d: 214 mm) }
+  guard = extrude(guard_plan, 160 mm)
+  sketch windows_plan on xz { window = slot(from: [-45 mm, arm.top_z + 530 mm], to: [45 mm, arm.top_z + 530 mm], width: 50 mm) }
+  windows = cut(windows_plan)
+  sketch valve_plan on xy(arm.top_z + 460 mm) { valve = circle(d: 34 mm) }
+  valve = extrude(valve_plan, 60 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

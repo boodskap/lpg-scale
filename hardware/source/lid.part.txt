@@ -1,0 +1,22 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(20.4 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // LPG scale: thin window that the controller's light shines through
+  sketch window_plan on plate.bottom { window = rect(18 mm, 18 mm, center: [20 mm, -56.2 mm], corner: 2 mm) }
+  light_window = cut(window_plan, depth: 1.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 50 mm])
+}

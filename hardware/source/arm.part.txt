@@ -1,0 +1,49 @@
+partdown 3
+part "Pad and arm" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "ASA" (density: 1070 kg/m3)
+
+  // rough: a 14.2 kg cylinder's foot ring is about 300 mm outside. Measure yours.
+  param ring_d = 300 mm in 180..320 mm "Outside diameter of the cylinder's foot ring"
+  // rough: from sellers' pages, and makers differ. Print the fit gauge first.
+  param cell = 34 mm in 32..36 mm "Load cell, width and length"
+  param cell_h = 8 mm in 6..10 mm "Load cell, height with its bump"
+  param play = 0.6 mm in 0.2..1.5 mm "Play around the load cell"
+  let pad_r = ring_d / 2 - 3 mm
+  let pad = 46 mm
+  let foot_h = 5 mm
+  let under = 2.5 mm
+  let seat_z = foot_h + cell_h
+  let top_z = seat_z + 9 mm
+  let arm_t = 8 mm
+  let inner = 24 mm
+
+  // The pad that carries the foot ring. Its top is flush with the arm, and lies on the print bed.
+  sketch pad_plan on xy(under) { outline = rect(pad, pad, center: [pad_r, 0], corner: 7 mm) }
+  pad_block = extrude(pad_plan, top_z - under)
+  // The arm that holds the four pads apart, and is thin enough to follow an uneven floor
+  sketch arm_plan on xy(top_z - arm_t) { outline = rect(pad_r - inner, 20 mm, center: [(pad_r + inner) / 2, 0]) }
+  arm = extrude(arm_plan, arm_t)
+
+  // Pocket for the load cell. Its rim rests against the ledge at the pocket's end.
+  sketch pocket_plan on pad_block.bottom { outline = rect(cell + play, cell + play, center: [pad_r, 0], corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: seat_z - under)
+  // Free room behind the middle of the cell, so that it can bend
+  sketch relief_plan on xy(seat_z + 2.5 mm) { outline = rect(cell - 10 mm, cell - 10 mm, center: [pad_r, 0], corner: 2 mm) }
+  relief = cut(relief_plan, depth: 2.6 mm)
+  // Channel for the cell's three wires, open below
+  sketch channel_plan on xy(top_z - 2 mm) { run = rect(pad_r - inner - 14 mm, 5 mm, center: [(pad_r + inner - 14 mm) / 2 - 1 mm, 4 mm]) }
+  channel = cut(channel_plan, depth: top_z)
+  // Clamp screw in the hub
+  clamp = hole(arm.top, at: [33 mm, -5 mm], d: 3.4 mm)
+  // Pilot holes for the two screws of the stop
+  stop_pilots = hole(pad_block.top, at: [[pad_r + 15 mm, -15 mm], [pad_r + 15 mm, 15 mm]], d: 2.1 mm, depth: 7 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame stop_seat = place(origin: [0, 0, top_z], z: [0, 0, 1])
+  frame cell_seat = place(origin: [pad_r, 0, seat_z], z: [0, 0, -1])
+  frame floor_spot = place(origin: [pad_r, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(arm.top, at: [80 mm, 0])
+}

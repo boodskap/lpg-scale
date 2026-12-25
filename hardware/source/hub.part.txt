@@ -1,0 +1,38 @@
+partdown 3
+part "Hub" {
+  use arm = part("arm.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA" (density: 1070 kg/m3)
+  let r = 42 mm
+  let floor_t = 4.5 mm
+  let low = arm.top_z - arm.arm_t - floor_t
+
+  sketch plan on xy(low) { disc = circle(r: r) }
+  body = extrude(plan, floor_t + arm.arm_t)
+  soft_edge = chamfer(edges(body.bottom, body.sides), 1.2 mm)
+  // Room for the joints of the wires, and four slots for the arms
+  sketch room_plan on body.top {
+    way = rect(r + 5 mm, 20.4 mm, center: [(r + 5 mm) / 2, 0])
+    outline = circle(r: 25 mm) + spin(way, count: 4)
+  }
+  room = cut(room_plan, depth: arm.arm_t)
+  // Way out for the cable, between two arms
+  sketch cable_plan on body.top { run = slot(from: [10 mm, 10 mm], to: [40 mm, 40 mm], width: 6.2 mm) }
+  cable_way = cut(cable_plan, depth: arm.arm_t)
+  // Two slots for the cable tie that takes the pull
+  sketch tie_plan on body.top { ties = turn(repeat(rect(3.4 mm, 1.8 mm), at: [[20 mm, 5.5 mm], [20 mm, -5.5 mm]]), 45 deg) }
+  tie_slots = cut(tie_plan)
+  // Clamp screws with nuts let in from below
+  screw_first = hole(body.bottom, at: [33 mm, 5 mm], d: 3.4 mm)
+  sketch nut_plan on body.bottom { nut = move(ngon(6, across: 5.8 mm), by: [33 mm, 5 mm]) }
+  nut_first = cut(nut_plan, depth: 2.6 mm)
+  screws = spin(screw_first, count: 4, about: z)
+  nuts = spin(nut_first, count: 4, about: z)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seats = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame lid_seat = place(origin: [0, 0, arm.top_z], z: [0, 0, 1])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

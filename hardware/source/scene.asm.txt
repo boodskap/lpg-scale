@@ -1,0 +1,6 @@
+partdown 3
+assembly "In use" {
+  use scale = assembly("main.asm")
+  use cylinder = part("cylinder.part")
+  joint stands = fixed(scale.hub.home, cylinder.home, same_way: true)
+}

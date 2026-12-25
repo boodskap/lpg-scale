@@ -1,0 +1,11 @@
+partdown 3
+part "HX711 board" {
+  bought
+  designation "HX711 load cell amplifier board"
+  mass 4 g
+  color "#3f7a52"
+  // rough: outline only, from sellers' stated sizes
+  sketch plan on xy { outline = rect(34 mm, 21 mm, corner: 0.5 mm) }
+  body = extrude(plan, 5 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

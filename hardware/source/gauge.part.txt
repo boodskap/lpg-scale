@@ -1,0 +1,15 @@
+partdown 3
+part "Fit gauge, print first" {
+  use arm = part("arm.part")
+  material "PETG"
+  made by print(walls: 3, infill: 30)
+  // The load cell should drop into the square, and the button's thread into the round hole
+  sketch plan on xy {
+    plate = rect(60 mm, 44 mm, corner: 4 mm)
+    window = rect(arm.cell + arm.play, arm.cell + arm.play, center: [-8 mm, 0], corner: 1 mm)
+    button = circle(d: 7.2 mm, center: [20 mm, 10 mm])
+    outline = plate - window - button
+  }
+  body = extrude(plan, 4 mm)
+  frame print_bed = place(body.bottom, at: [25 mm, -10 mm])
+}

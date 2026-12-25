@@ -1,0 +1,16 @@
+partdown 3
+part "Foot under the load cell" {
+  use arm = part("arm.part")
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA" (density: 1070 kg/m3)
+  sketch disc_plan on xy { disc = circle(d: 30 mm) }
+  disc = extrude(disc_plan, arm.foot_h - 1.5 mm)
+  // Presses on the cell's bump only
+  sketch boss_plan on disc.top { boss = circle(d: 12 mm) }
+  boss = extrude(boss_plan, 1.5 mm)
+  soft_edge = chamfer(edges(disc.bottom, disc.sides), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

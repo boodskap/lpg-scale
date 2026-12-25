@@ -1,0 +1,22 @@
+partdown 3
+part "Stop for the foot ring" {
+  use arm = part("arm.part")
+  material "PETG"
+  color "#e08a3c"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA" (density: 1070 kg/m3)
+  param height = 7 mm in 4..12 mm "Height above the pad"
+  let edge_r = arm.ring_d / 2 + 2.5 mm
+  let out = arm.pad_r + arm.pad / 2
+
+  // Keeps the ring from sliding off the pad. Its inner side follows the ring.
+  sketch plan on xy {
+    block = rect(30 mm, 44 mm, center: [out - 15 mm, 0], corner: 6 mm)
+    outline = block - circle(r: edge_r)
+  }
+  body = extrude(plan, height)
+  lead_in = chamfer(edges(body.top), 1.2 mm)
+  screws = hole(body.top, at: [[arm.pad_r + 15 mm, -15 mm], [arm.pad_r + 15 mm, 15 mm]], d: 2.8 mm, counterbore_d: 5.2 mm, counterbore_depth: 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [out - 5 mm, 0])
+}

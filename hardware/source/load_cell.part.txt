@@ -1,0 +1,14 @@
+partdown 3
+part "Load cell" {
+  use arm = part("arm.part")
+  bought
+  designation "50 kg half-bridge load cell, 34 x 34 mm, three wires"
+  mass 20 g
+  color "#a7adb3"
+  // rough: outline only, from sellers' stated sizes
+  sketch rim_plan on xy { outline = rect(arm.cell, arm.cell, corner: 1 mm) }
+  rim = extrude(rim_plan, 3 mm)
+  sketch bump_plan on rim.top { bump = circle(d: 11 mm) }
+  bump = extrude(bump_plan, arm.cell_h - 3 mm)
+  frame seat = place(rim.bottom, at: [0, 0])
+}
