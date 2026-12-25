@@ -1,0 +1,65 @@
+{
+ "model": "model.json",
+ "out": "o/scale",
+ "hide": [
+  "case",
+  "lid",
+  "pack",
+  "cover",
+  "cell",
+  "charger",
+  "radio",
+  "converter",
+  "button"
+ ],
+ "looks": {
+  "feet": "teal",
+  "stops": "orange",
+  "cells": "steel",
+  "hub": "white",
+  "hub_lid": "white",
+  "arms": "white"
+ },
+ "exploded": {
+  "view": [
+   0.35,
+   -0.9,
+   0.48
+  ],
+  "gap": 6,
+  "rows": [
+   "stops",
+   "hub_lid",
+   "arms",
+   "hub",
+   "cells",
+   "feet"
+  ],
+  "labels": {
+   "stops": [
+    "Stops",
+    "printed solid, 4"
+   ],
+   "hub_lid": [
+    "Hub lid",
+    "printed solid"
+   ],
+   "arms": [
+    "Pads with arms",
+    "printed solid, 4"
+   ],
+   "hub": [
+    "Hub",
+    "printed solid"
+   ],
+   "cells": [
+    "Load cells",
+    "50 kg half-bridge, 4"
+   ],
+   "feet": [
+    "Feet",
+    "printed solid, 4"
+   ]
+  }
+ }
+}

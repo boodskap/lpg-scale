@@ -34,7 +34,7 @@ flowchart LR
 
 ## Contents
 
-[Where to put it](#where-to-put-it) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
+[Where to put it](#where-to-put-it) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions)
 
 ## Where to put it
 
@@ -47,6 +47,22 @@ LPG is heavier than air, so gas that leaks out collects near the floor, which is
 - **Charging:** take the battery pack to another room.
 
 The two distances follow [Jersey's LPG guidance](https://www.gov.je/SiteCollectionDocuments/Working%20in%20Jersey/ID%20Liquid%20Petroleum%20Gas%20Guidance%2020170815%20AM.pdf), which asks for special electrical fittings within 1.5 m vertically and 1 m horizontally of a cylinder. We did not find an Indian figure for homes, so ask your gas distributor.
+
+## How it fits together
+
+![Cutaway of the scale under a gas cylinder, with the wall unit's lid off](docs/images/cutaway.png)
+
+*The wall unit is drawn close and low to fit the picture. It must hang at least 1.5 m above the floor and 1 m to the side of the cylinder.*
+
+**The scale under the cylinder**
+
+![Exploded view of the scale with every part named](docs/images/exploded.png)
+
+**The unit on the wall**
+
+![Exploded view of the wall unit with every part named](docs/images/exploded_wall_unit.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the screws, wires, antenna and resistors are left out.
 
 ## Parts and cost
 

@@ -1,0 +1,85 @@
+{
+ "model": "model.json",
+ "out": "o/wall",
+ "hide": [
+  "stops",
+  "hub_lid",
+  "arms",
+  "hub",
+  "cells",
+  "feet"
+ ],
+ "looks": {
+  "pack": "teal",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "converter": "board",
+  "button": "red"
+ },
+ "exploded": {
+  "axis": "-y",
+  "view": [
+   0.6,
+   -1,
+   0.55
+  ],
+  "gap": 7,
+  "rows": [
+   "lid",
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   [
+    "radio",
+    "converter",
+    "button"
+   ],
+   "case"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Pack shell",
+    "printed"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C",
+    "r"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "converter": [
+    "Amplifier board",
+    "HX711"
+   ],
+   "button": [
+    "Push button",
+    "7 mm thread"
+   ],
+   "case": [
+    "Case",
+    "printed, on the wall"
+   ]
+  }
+ }
+}
