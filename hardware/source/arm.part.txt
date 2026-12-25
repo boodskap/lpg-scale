@@ -17,12 +17,12 @@ part "Pad and arm" {
   let under = 2.5 mm
   let seat_z = foot_h + cell_h
   // why: a strength simulation with 9 mm over the cell and an 8 mm arm failed under a full cylinder
-  let top_z = seat_z + 14 mm
-  let arm_t = 13 mm
-  let arm_w = 24 mm
+  let top_z = seat_z + 20 mm
+  let arm_t = 17 mm
+  let arm_w = 30 mm
   // why: a hub of 42 mm radius had too short a grip on the arms and failed in the simulation
-  let hub_r = 56 mm
-  let screw_x = 40 mm
+  let hub_r = 64 mm
+  let screw_x = 44 mm
   let inner = 24 mm
 
   // The pad that carries the foot ring. Its top is flush with the arm, and lies on the print bed.
@@ -32,7 +32,7 @@ part "Pad and arm" {
   sketch arm_plan on xy(top_z - arm_t) { outline = rect(pad_r - inner, arm_w, center: [(pad_r + inner) / 2, 0]) }
   arm = extrude(arm_plan, arm_t)
   // Clears the rounded corners of the hub's slot
-  arm_soft = chamfer(edges(arm.bottom, arm.sides), 2 mm)
+  arm_soft = chamfer(edges(arm.bottom, arm.sides), 3 mm)
 
   // Pocket for the load cell
   sketch pocket_plan on xy(seat_z + 2.5 mm) { outline = rect(cell + play, cell + play, center: [pad_r, 0], corner: 1 mm) }

@@ -7,7 +7,7 @@ part "Hub" {
   or made by print(walls: 4, infill: 100), material "ASA" (density: 1070 kg/m3)
   let r = arm.hub_r
   // why: floor and lid carry the bending when the ring stands off the middle of a pad
-  let floor_t = 7 mm
+  let floor_t = 11 mm
   let low = arm.top_z - arm.arm_t - floor_t
 
   sketch plan on xy(low) { disc = circle(r: r) }
@@ -16,13 +16,13 @@ part "Hub" {
   // Room for the joints of the wires, and four slots for the arms
   sketch room_plan on body.top {
     way = rect(r + 5 mm, arm.arm_w + 0.4 mm, center: [(r + 5 mm) / 2, 0])
-    outline = circle(r: 25 mm) + spin(way, count: 4)
+    outline = circle(r: 30 mm) + spin(way, count: 4)
   }
   room = cut(room_plan, depth: arm.arm_t)
   // why: the simulation broke the hub at the sharp corners of these slots
-  room_round = fillet(edges(room.floor, room.walls), 2 mm)
+  room_round = fillet(edges(room.floor, room.walls), 3 mm)
   // Way out for the cable, between two arms
-  sketch cable_plan on body.top { run = slot(from: [10 mm, 10 mm], to: [48 mm, 48 mm], width: 6.2 mm) }
+  sketch cable_plan on body.top { run = slot(from: [10 mm, 10 mm], to: [54 mm, 54 mm], width: 6.2 mm) }
   cable_way = cut(cable_plan, depth: arm.arm_t)
   // Two slots for the cable tie that takes the pull
   sketch tie_plan on body.top { ties = turn(repeat(rect(3.4 mm, 1.8 mm), at: [[20 mm, 5.5 mm], [20 mm, -5.5 mm]]), 45 deg) }

@@ -1,0 +1,76 @@
+{
+ "title": "Set down hard",
+ "format": "5.158",
+ "target": 2,
+ "body": "arms[0]",
+ "inputs": [
+  "arm.ring_d",
+  "arm.cell",
+  "arm.cell_h"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1f731vp2166136261;axis=z;parts=1q0u4,1,0 3iv3f,1,0 4w1e5,1,0 5vn69,4,1 6q8um,1,0 bpv4o,1,0 cie9w,4,1 fs775,1,1 i603r,1,0 kroi0,4,1 nk2mj,1,0 rvjac,1,0 v46oo,3,2 yk7b0,1,0 yn7b3,1,1;5vn69:contact=24,174,130,164 -27,27,-17,17 2.5,33,5,13;cie9w:contact=24,174,132,162 -27,27,-15,15 2.5,33,2.5,5;fs775:contact=24,174,24,64 -27,27,-27,27 2.5,33,33,33;kroi0:contact=24,174,150.9,174 -27,27,-22,22 2.5,33,33,33;v46oo:contact=24,174,24,24,27,27 -27,27,-27,24,-24,27 2.5,33,2.5,2.5,33,33;yn7b3:contact=24,174,24,64 -27,27,-27,27 2.5,33,5,33;yn7b3:material=PETG;arm.ring_d @ arm.ring_d:mm1:300 @ arm.ring_d=300;arm.cell @ arm.cell:mm1:34 @ arm.cell=34;arm.cell_h @ arm.cell_h:mm1:8 @ arm.cell_h=8;v46oo:layout=0,0,0,0,0,150,54,30.5;5vn69:layout=4620,147,0,0,9,150,54,30.5;#=11vzka0",
+  "touches": "0=1;0:yn7b3=1;1=0;2=0;3=0;4=1;4:5vn69=1",
+  "strength": "formed=",
+  "answer": "source=d1f731vp2166136261;axis=z;solid=2947655598;strength=4288558146;up=[0,0,1];asked=3297954012;seconds=44",
+  "edges": "5gcrc0=x 27~64 27~120 near max0:45.7 min0:42.3|clamp hole [0,0,-1] from [42.3,-6.7,16] to [45.7,-3.3,33] 0t7z-lpm3-313-@gvcs;9ydez6=x 148.5~148.5 24~174 near min0:160.95 max1:127,y -14~-14 -27~27 near max0:-13.95 min0:-16.05,z 33~33 33~33 near min:33 min:33|stop_pilots hole [0,0,-1] from [160.95,-16.05,26] to [163.05,-13.95,33] 0t7z-m3x4-314-fvtr-@fmbh|pad_block convex [0,0,1] from [120,-27,2.5] to [127,-20,33] 0t7z-lbb2-157-tw1q-ydxg-@niun;1l5yjy4=x 148.5~148.5 24~174 median min0:160.95 min1:120,y 0~0 -27~27 middle max0:-13.95 min2:13.95,z 33~33 33~33 near min:33 min:33|stop_pilots hole [0,0,-1] from [160.95,-16.05,26] to [163.05,-13.95,33] 0t7z-m3x4-314-fvtr-@fmbh|pad_block flat [-1,0,0] from [120,-20,2.5] to [120,20,33] 0t7z-lpm3-57-@81a9|stop_pilots hole [0,0,-1] from [160.95,13.95,26] to [163.05,16.05,33] 0t7z-o4ff-314-humg-@4m2u;fo9m6j=x 148.5~148.5 24~174 near min0:160.95 max1:127,y 14~14 -27~27 near min0:13.95 max0:16.05,z 33~33 33~33 near min:33 min:33|stop_pilots hole [0,0,-1] from [160.95,13.95,26] to [163.05,16.05,33] 0t7z-o4ff-314-humg-@4m2u|pad_block convex [0,0,1] from [120,20,2.5] to [127,27,33] 0t7z-bkrc-157-qpv7-k4ej-@ybkq"
+ },
+ "partBox": [
+  [24,-27,2.5],
+  [174,27,33]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Hub",
+   "faces": [
+    "arm flat [0,0,-1] from [27,-12,16] to [120,0.5,16] 0t7z-m3x4-99-lkj3-@q84z",
+    "arm flat [0,0,-1] from [27,5.5,16] to [120,12,16] 0t7z-o4ff-100-c5gm-@q84z"
+   ],
+   "between": {
+    "x": ["27 mm","64 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ring 1",
+   "faces": [
+    "pad_block flat [0,0,1] from [24,-27,33] to [174,27,33] 0t7z-lpm3-71-@df4n"
+   ],
+   "spot": ["148.5 mm","-14 mm","33 mm"],
+   "force": [0,0,"-209.208206 N"],
+   "supports": false
+  },
+  {
+   "name": "Ring 2",
+   "faces": [
+    "pad_block flat [0,0,1] from [24,-27,33] to [174,27,33] 0t7z-lpm3-71-@df4n"
+   ],
+   "spot": ["148.5 mm",0,"33 mm"],
+   "force": [0,0,"-209.208206 N"],
+   "supports": false
+  },
+  {
+   "name": "Ring 3",
+   "faces": [
+    "pad_block flat [0,0,1] from [24,-27,33] to [174,27,33] 0t7z-lpm3-71-@df4n"
+   ],
+   "spot": ["148.5 mm","14 mm","33 mm"],
+   "force": [0,0,"-209.208206 N"],
+   "supports": false
+  },
+  {
+   "name": "Load cell",
+   "faces": [
+    "ledge flat [0,0,-1] from [131.8,-15.2,13] to [162.2,15.2,13] 0t7z-lpm3-36-@wz04"
+   ],
+   "force": [0,0,"627.6256 N"],
+   "supports": false
+  }
+ ]
+}

@@ -9,9 +9,6 @@ Shows how many days of cooking gas are left, so that you can book the next cylin
 > [!WARNING]
 > **This is not a gas leak alarm.** It only weighs. If you smell gas, do not touch any switch, this unit or its battery included. Close the cylinder's valve if you can, open the windows, go outside and call your gas company. In India the LPG emergency number is 1906.
 
-> [!CAUTION]
-> **Do not print the scale's parts yet** (`pad_and_arm`, `hub`, `hub_lid`). In a simulation of a hot kitchen at 50 °C they were too weak for a full cylinder that stands for years. Stronger parts are on their way, and this note goes away when they are here.
-
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its calculations are tested on a computer, but nothing has been printed, wired or run on real boards yet, and nothing here is certified for use near gas. Have someone qualified check the design, the wiring and the place where you put it before you use it.
 
@@ -69,7 +66,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,650** for the electronics and the battery, plus about ₹800 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates, and some items were out of stock, so check before you order.
+About **₹2,650** for the electronics and the battery, plus about ₹1,150 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026. The ones marked "est." are our estimates, and some items were out of stock, so check before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -82,8 +79,8 @@ About **₹2,650** for the electronics and the battery, plus about ₹800 for th
 | Push button PBS-110, normally open, 7 mm thread ([FlyRobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green)) | 1 | 29 |
 | 4-core shielded signal cable, up to 5.5 mm thick, 3 m | 1 | 120 (est.) |
 | Resistors, 1/4 W: 100 Ω (2) and 1 kΩ (2) | 4 | 10 (est.) |
-| PETG filament, about 740 g | | 720 (est.) |
-| Screws: M3 × 25 mm countersunk with nuts (4), M2.5 × 10 mm pan head (8), M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 60 (est.) |
+| PETG filament, about 1.1 kg | | 1,080 (est.) |
+| Screws: M3 × 35 mm countersunk with nuts (4), M2.5 × 10 mm pan head (8), M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 60 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
 
 You also need a soldering iron, a multimeter and two wall screws.
@@ -208,10 +205,11 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 
 ## Limits and cautions
 
-- **Strength.** Checked by simulation, not by a real test. We assumed solid PETG, a full cylinder of 32 kg and a ring that stands up to 5 mm off the middle of the load cells. Standing on only two pads for months, the pads and arms hold with a factor of about 6. Set down hard on a single pad, at twice its weight, the weakest part is the hub with a factor of about 2.7, and a poor print could break there. The screws, a sideways knock against the stops, and heat were not simulated. Look for cracks and whitened plastic each time you change the cylinder.
+- **Strength.** Checked by simulation, not by a real test. We assumed solid PETG, a full cylinder of 32 kg, a ring that stands up to 5 mm off the middle of the load cells, and **50 °C all the time**. An Indian kitchen can pass 40 °C in summer, and the stove adds to that, so 50 °C leaves some room. Under a full cylinder that stands on only two pads for 10 years, every part keeps a factor of at least 2.1. Set down hard on a single pad, at twice its weight, the factor is at least 4.3. Time and heat together weaken plastic most, so these are estimates, and a poorly bonded print can be much weaker. The screws and a sideways knock against the stops were not simulated, and the feet were only calculated by hand.
+- **Keep it cool and look at it.** Do not use the scale where it gets hotter than 50 °C, such as right beside an oven or a tandoor. Each time you change the cylinder, look for cracks, whitened plastic and bent arms, and stop using the scale if you find any.
 - **Weight limit.** Made for a 14.2 kg cylinder, about 30 kg when full. The load cells are rated for 50 kg each. Do not stand on it, and lower the cylinder gently onto the pads, never onto an arm. The heavier 19 kg cylinder has not been checked.
 - **Tips more easily.** On the four pads a full cylinder tips at about 20 degrees, compared with about 27 on the floor, by our calculation. Put it on a flat floor, against a wall and out of reach of small children. If the place is not firm, do not use the scale there.
-- **Check the gas hose.** The cylinder stands 27 mm higher. The hose must not be stretched or bent sharply, and its fittings should be checked for leaks with soap water after you move the cylinder.
+- **Check the gas hose.** The cylinder stands 33 mm higher. The hose must not be stretched or bent sharply, and its fittings should be checked for leaks with soap water after you move the cylinder.
 - **Look at the plastic** each time you change the cylinder. Replace any part with a crack or a bend, and keep the scale away from heat.
 - **Accuracy.** Expect about 0.2 to 0.3 kg, or roughly one day. These load cells drift with temperature and under a constant load. Each new cylinder sets the empty weight afresh, which takes out most of that.
 - **Floor cleaning.** The load cells are open below, 2.5 mm above the floor. Do not let water stand there.

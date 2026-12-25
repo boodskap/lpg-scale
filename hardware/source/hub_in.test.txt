@@ -1,0 +1,109 @@
+{
+ "title": "Hub, inside, hard",
+ "format": "5.158",
+ "target": 2,
+ "body": "hub",
+ "inputs": [
+  "arm.top_z",
+  "arm.arm_t",
+  "arm.hub_r"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1f731vp2166136261;axis=z;parts=1q0u4,1,0 3iv3f,1,0 4w1e5,1,0 5vn69,4,0 6q8um,1,0 bpv4o,1,0 cie9w,4,0 fs775,1,1 i603r,1,0 kroi0,4,0 nk2mj,1,0 rvjac,1,0 v46oo,4,4 yk7b0,1,0;fs775:contact=-63.9,64,-63.9,64 -64,64,-64,64 5,33,33,33;v46oo:contact=-63.9,64,-63.9,-27,-27,24,-24,27,27,64 -64,64,-64,-27,-27,24,-24,27,27,64 5,33,5,5,5,5,33,33,33,33;arm.top_z @ arm.top_z:mm1:33 @ arm.top_z=33;arm.arm_t @ arm.arm_t:mm1:17 @ arm.arm_t=17;arm.hub_r @ arm.hub_r:mm1:64 @ arm.hub_r=64;v46oo:layout=32400,99,0,0,17.8,127.9,128,28;#=1xzrdtp",
+  "touches": "0=0;1=1;1:v46oo=1;2=1;2:v46oo=1;3=1;3:v46oo=1;4=1;4:v46oo=1;5=1;5:v46oo=1;6=1;6:v46oo=1;7=1;7:v46oo=1;8=1;8:v46oo=1",
+  "strength": "formed=",
+  "answer": "source=d1f731vp2166136261;axis=z;solid=318780478;strength=2684097464;up=[0,0,1];asked=835964091;seconds=20",
+  "edges": "hncdn3=x -5~5 -62.79~62.79 median min0:8.41 max1:-40.65,y -5~5 -62.8~62.8 median min0:16.19 max2:-40.65|tie_slots flat [0.71,0.71,0] from [8.41,16.19,5] to [9.69,17.47,16] 0t7z-o4ff-141-iuk9-@ha8i|nuts flat [-0.87,0.5,0] from [-42.33,2.1,5] to [-40.65,5,7.6] 0t7z-lpm3-115-@xr68|nuts flat [-0.5,-0.87,0] from [-5,-42.33,5] to [-2.1,-40.65,7.6] 0t7z-m3x4-115-j2j0-@kp6r;15csni7=x 28~28 -64~64 near max0:25.86 min1:42.3,y 4~4 -64~64 middle min2:12.2 max1:-3.3,z 16~16 16~16 near min:16 min:16|room_round curved [-0.51,-0.35,0.66] from [21.16,12.2,16] to [25.86,18.91,19] 0t7z-ml3l-73-kj0b-nctm-@nnvl|screw_first hole [0,0,1] from [42.3,-6.7,7.6] to [45.7,-3.3,16] 0t7z-lpm3-314-@3jfm|room_round concave [1,0,0] from [24.09,12.2,16] to [62.83,15.2,19] 0t7z-seke-150-smqs-ua20-@9gvf;2lb84y=x -4~-4 -64~64 near max0:-12.2 min1:8.41,y 28~28 -64~64 near max2:25.86 min3:42.3,z 16~16 16~16 near min:16 min:16|room_round concave [0,1,0] from [-15.2,24.09,16] to [-12.2,62.83,19] 0t7z-bkrc-150-li6h-o58v-@jilk|tie_slots flat [0.71,-0.71,0] from [8.41,17.47,5] to [10.82,19.87,16] 0t7z-o4ff-141-rlkk-@o7s4|room_round curved [0.44,-0.44,0.65] from [-25.86,12.2,16] to [-12.2,25.86,19] 0t7z-s1d6-40-kj0b-lpbp-@nnvl|screws hole [0,0,1] from [3.3,42.3,7.6] to [6.7,45.7,16] 0t7z-s09d-314-c429-dkua-@nvct;1ekdirj=x -28~-28 -64~64 near min0:-25.86 max1:-42.3,y -4~-4 -64~64 middle max2:-12.2 min1:3.3,z 16~16 16~16 near min:16 min:16|room_round curved [0.44,0.44,0.65] from [-25.86,-25.86,16] to [-12.2,-12.2,19] 0t7z-k4dz-40-q1cs-nctm-@nnvl|screws hole [0,0,1] from [-45.7,3.3,7.6] to [-42.3,6.7,16] 0t7z-nq4e-314-uwtw-dkua-@biyk|room_round concave [-1,0,0] from [-62.83,-15.2,16] to [-24.09,-12.2,19] 0t7z-lbb2-150-ua20-smqs-@uilx;1mht64i=x 4~4 -64~64 middle min0:12.2 max1:-3.3,y -28~-28 -64~64 near min2:-25.86 max1:-42.3,z 16~16 16~16 near min:16 min:16|room_round concave [0,-1,0] from [12.2,-62.83,16] to [15.2,-24.09,19] 0t7z-em1k-150-o58v-li6h-@l1x6|screws hole [0,0,1] from [-6.7,-45.7,7.6] to [-3.3,-42.3,16] 0t7z-rmna-314-c429-uwtw-@eobr|room_round curved [-0.44,0.44,0.65] from [12.2,-25.86,16] to [25.86,-12.2,19] 0t7z-vq3e-40-e7r7-lpbp-@nnvl"
+ },
+ "partBox": [
+  [-64,-64,5],
+  [64,64,33]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Middle",
+   "faces": [
+    "body flat [0,0,-1] from [-62.79,-62.8,5] to [62.79,62.8,5] 0t7z-lpm3-78-@rkz7"
+   ],
+   "between": {
+    "x": ["-5 mm","5 mm"],
+    "y": ["-5 mm","5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Arm 1",
+   "faces": [
+    "room flat [0,0,1] from [-64,-64,16] to [64,64,16] 0t7z-lpm3-37-@6gka"
+   ],
+   "spot": ["28 mm","4 mm","16 mm"],
+   "force": [0,0,"-82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Screw 1",
+   "faces": [
+    "nut_first flat [0,0,-1] from [40.65,-7.9,7.6] to [47.35,-2.1,7.6] 0t7z-lpm3-52-@kbut"
+   ],
+   "force": [0,0,"82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Arm 2",
+   "faces": [
+    "room flat [0,0,1] from [-64,-64,16] to [64,64,16] 0t7z-lpm3-37-@6gka"
+   ],
+   "spot": ["-4 mm","28 mm","16 mm"],
+   "force": [0,0,"-82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "nuts flat [0,0,-1] from [2.1,40.65,7.6] to [7.9,47.35,7.6] 0t7z-s09d-52-kwnh-kjl4-@p4gx"
+   ],
+   "force": [0,0,"82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Arm 3",
+   "faces": [
+    "room flat [0,0,1] from [-64,-64,16] to [64,64,16] 0t7z-lpm3-37-@6gka"
+   ],
+   "spot": ["-28 mm","-4 mm","16 mm"],
+   "force": [0,0,"-82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "nuts flat [0,0,-1] from [-47.35,2.1,7.6] to [-40.65,7.9,7.6] 0t7z-nq4e-52-fjke-kjl4-@9nvk"
+   ],
+   "force": [0,0,"82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Arm 4",
+   "faces": [
+    "room flat [0,0,1] from [-64,-64,16] to [64,64,16] 0t7z-lpm3-37-@6gka"
+   ],
+   "spot": ["4 mm","-28 mm","16 mm"],
+   "force": [0,0,"-82.7 N"],
+   "supports": false
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "nuts flat [0,0,-1] from [-7.9,-47.35,7.6] to [-2.1,-40.65,7.6] 0t7z-rmna-52-kwnh-fjke-@25cb"
+   ],
+   "force": [0,0,"82.7 N"],
+   "supports": false
+  }
+ ]
+}
