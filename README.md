@@ -155,7 +155,7 @@ The program loads from the Arduino IDE over USB-C, with the lid off and away fro
 ![The wall unit with its lid off](docs/images/wall_unit_open.png)
 
 6. Put the HX711 board, the resistors, the radio and the button into the case, and the antenna along the inside of the outer wall. Lead the cable in from below and tie it inside, so that a pull does not reach the solder joints.
-7. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws.
+7. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws. Hold the cell with one strip of thin foam tape, because cells swell a little with age. If the pack bulges or its cover no longer sits flat, stop using it.
 8. Screw the case to the wall through the two holes behind the pack, with the cable leaving downward. Run the cable along the wall, where nobody trips on it. Put the lid on, then snap in the pack.
 
 **To take the pack out,** press the button at its end toward the pack and lift that end.
