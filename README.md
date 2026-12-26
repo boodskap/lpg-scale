@@ -73,7 +73,7 @@ About **₹2,650** for the electronics and the battery, plus about ₹1,170 for 
 | Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
 | 50 kg half-bridge load cell, 34 × 34 mm, three wires ([DNA Technology](https://www.dnatechindia.com/50-kg-half-bridge-load-cell-weight-sensor-strain-gauge-india.html), or cheaper at [Robocraze](https://robocraze.com/products/50kg-load-cell)) | 4 | 384 |
 | HX711 load cell amplifier board ([ibots](https://ibots.in/?p=23808)) | 1 | 62 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
 | TP4056 charger board, USB-C, with protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 1 | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 | 149 |
 | Push button PBS-110, normally open, 7 mm thread ([FlyRobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green)) | 1 | 29 |
@@ -83,6 +83,8 @@ About **₹2,650** for the electronics and the battery, plus about ₹1,170 for 
 | Screws: M3 × 35 mm countersunk with nuts (4), M2.5 × 10 mm pan head (8), M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4) | | 60 (est.) |
 | Wall screws with plugs: 4 mm pan head (2) and 3.5 mm countersunk (2) | 4 | 20 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 You also need a soldering iron and a multimeter. The [circuit board](#circuit-board) is another way to build the wall unit and has its own parts list.
 
