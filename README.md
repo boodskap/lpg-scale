@@ -149,6 +149,8 @@ The board replaces the wiring above inside the wall unit: the resistors, the HX7
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it, and above all the four resistors R4 to R7, which limit what can reach the gas cylinder.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/lpg_scale_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What is different from the wired version**
 
 - The HX711 is a single chip on the board, with the parts around it from its datasheet. It feeds the load cells with a steady 2.9 V, and switches them off between readings as before.
