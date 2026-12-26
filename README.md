@@ -4,6 +4,10 @@ Shows how many days of cooking gas are left, so that you can book the next cylin
 
 ![A 14.2 kg cylinder on the scale, with the wall unit beside it](docs/images/in_use.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 *The wall unit is drawn close to fit the picture. In use it hangs at least 1 m away from the cylinder.*
 
 > [!WARNING]
@@ -138,9 +142,7 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#lpg-scale).
 
 The board replaces the wiring above inside the wall unit: the resistors, the HX711 board and most of the loose wires. The radio boards are the same bought ones, and the program does not change. The wiring under the cylinder and in the battery pack stays as it is. The pictures of the radio boards are simplified.
 
